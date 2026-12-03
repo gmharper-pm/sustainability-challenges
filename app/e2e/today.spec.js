@@ -80,8 +80,8 @@ test('weekly: one circle per week, ticked any day that week', async ({ page }) =
 test('per-trip: +1 trip counts once a day, with the chosen distance; undo works', async ({ page }) => {
   await page.clock.setFixedTime(THU_10AM)
   await page.goto('/')
-  await startPreset(page, 'Bike to your hobby, not car or taxi', 20)
-  const c = card(page, 'Bike to your hobby, not car or taxi')
+  await startPreset(page, 'Bike to padel', 20)
+  const c = card(page, 'Bike to padel')
   await c.getByRole('button', { name: '+1 trip' }).click()
   await expect(total(page)).toHaveAttribute('aria-label', '3.6 kg CO2') // 20 km × 0.18
   await expect(c.getByRole('button', { name: '+1 trip' })).toHaveCount(0) // once a day
