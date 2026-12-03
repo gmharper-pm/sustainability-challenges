@@ -33,7 +33,7 @@ test('start a daily challenge and see it on Today', async ({ page }) => {
 
 test('per-km trips ask the distance, and it changes the saving', async ({ page }) => {
   await openStart(page)
-  await openPreset(page, 'Bike to padel')
+  await openPreset(page, 'Bike to your hobby, not car or taxi')
   await expect(page.getByText('Round trip distance')).toBeVisible()
   await expect(page.getByText(/Each 10 km trip: .*\(1\.8 kg CO2\)/)).toBeVisible()
   await page.getByRole('button', { name: '20 km' }).click()
@@ -41,7 +41,7 @@ test('per-km trips ask the distance, and it changes the saving', async ({ page }
   await page.getByLabel('Your own distance in km').fill('7')
   await expect(page.getByText(/Each 7 km trip: .*\(1\.2 kg CO2\)/)).toBeVisible()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
-  await expect(page.getByRole('list', { name: 'Running challenges' })).toContainText('Bike to padel')
+  await expect(page.getByRole('list', { name: 'Running challenges' })).toContainText('Bike to your hobby, not car or taxi')
 })
 
 test('flight challenges do not ask a distance', async ({ page }) => {
@@ -75,9 +75,9 @@ test('filters: by category, impact and effort, and clear', async ({ page }) => {
   await page.getByRole('button', { name: 'Start a challenge' }).click()
   await page.getByLabel('Category').selectOption('travel')
   await expect(page.getByRole('heading', { name: 'Food' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /^Bike to padel/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Bike to your hobby, not car or taxi/ })).toBeVisible()
   await page.getByLabel('Impact').selectOption('high')
-  await expect(page.getByRole('button', { name: /^Bike to padel/ })).toHaveCount(0) // 14 kg: medium
+  await expect(page.getByRole('button', { name: /^Bike to your hobby, not car or taxi/ })).toHaveCount(0) // 14 kg: medium
   await expect(page.getByRole('button', { name: /^Skip one flight/ })).toBeVisible()
   await page.getByLabel('Effort').selectOption('easy')
   await expect(page.getByText('No challenges match.')).toBeVisible()

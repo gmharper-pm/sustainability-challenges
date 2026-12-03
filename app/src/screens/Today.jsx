@@ -46,7 +46,7 @@ export default function Today({ challenges, today, update, onAdd, onOpenForest, 
         <header className="mb-5">
           <h1 className="font-heading text-[26px] font-bold leading-tight">Small swaps. A growing forest.</h1>
           <p className="mt-2 text-muted-foreground">
-            Set yourself a sustainability challenge, like no beef for 2 months or biking to padel, and see the CO₂ you save add up in
+            Set yourself a sustainability challenge, like no beef for 2 months or biking to your hobby, and see the CO₂ you save add up in
             everyday terms. No guilt, just progress you can see.
           </p>
         </header>

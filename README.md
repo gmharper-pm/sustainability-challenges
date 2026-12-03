@@ -4,7 +4,12 @@
 
 Pick a sustainability challenge, such as "no meat on weekdays for a month" or "bike to your hobby". Tick it off each time you do it, and watch the CO2 you've saved grow into a forest.
 
-<!-- TODO: screenshots (Today, Forest, Footprint) in docs/screenshots/ -->
+<p>
+  <img src="docs/screenshots/today.jpg" alt="Today screen: CO2 saved, forest preview and running challenges" width="280">
+  <img src="docs/screenshots/forest.jpg" alt="Forest screen: plants and trees grown from finished challenges" width="280">
+</p>
+
+*Screenshots use demo data.*
 
 ## The problem
 
