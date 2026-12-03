@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main screen options</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1A2B;--sf:#18253A;--dv:#34465F;--tx:#EEF2F5;--mu:#8C9AAE;--sv:#5FD3A8;--td:#E8A9A0;--lb:#E59AC4;--sk:#7FA8F0;--soil:#3a3026}
+body{margin:0;background:#0a1220;color:var(--tx);font-family:'DM Sans',sans-serif;padding:24px 16px}
+h1{font-family:'Space Grotesk';font-size:20px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 24px;font-size:14px}
+.row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.opt{width:300px}.opt h2{font-family:'Space Grotesk';font-size:16px;margin:0 0 4px}.opt p{color:var(--mu);font-size:13px;margin:0 0 10px;min-height:54px}
+.ph{background:var(--bg);border-radius:22px;padding:18px;height:560px;overflow:hidden;border:1px solid var(--dv);display:flex;flex-direction:column;gap:12px}
+.lbl{font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;color:var(--lb)}
+.big{font-family:'Space Grotesk';font-weight:700;font-size:46px;color:var(--sv);line-height:1}.big small{font-size:18px}
+.cmp{color:var(--mu);font-size:13px}
+.forest{border-radius:10px;background:linear-gradient(#0F1A2B 55%,var(--soil) 55%);position:relative}
+.forest svg{display:block;width:100%;height:100%}
+.sec{background:var(--sf);border-radius:10px;padding:12px}
+.ch{padding:8px 0;border-bottom:2px dotted var(--dv)}.ch:last-child{border:0}
+.ch b{font-size:13px;font-weight:500}.ch span{color:var(--mu);font-size:11px;margin-left:6px}
+.dots{display:flex;gap:6px;margin-top:6px}.d{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dv)}.d.f{background:var(--sv);border-color:var(--sv)}.d.t{background:var(--td);border-color:var(--td)}
+.btn{border:1.5px solid var(--sv);color:var(--sv);border-radius:10px;text-align:center;padding:9px;font-size:13px}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid var(--dv);padding-top:10px;margin-top:auto;color:var(--mu);font-size:12px}.tabs .on{color:var(--sv)}
+</style></head><body>
+<h1>Your main screen: three ways</h1><p class="sub">Rough sketches in your look, with the forest drawn as barren ground. Pick one, or mix parts.</p>
+<div class="row">
+
+<div class="opt"><h2>A. Number first, then forest, then ticks</h2><p>Everything on one scrolling screen. You tick right below the forest and watch it grow.</p>
+<div class="ph"><div><div class="lbl">CO₂ SAVED</div><div class="big">42<small> kg</small></div><div class="cmp">like a return flight to Madrid</div></div>
+<div class="forest" style="height:130px"><svg viewBox="0 0 260 130"><g fill="var(--sv)"><circle cx="60" cy="60" r="14"/><rect x="58" y="70" width="4" height="12" fill="#6b5a45"/><circle cx="150" cy="68" r="7"/><rect x="149" y="74" width="2" height="8" fill="#6b5a45"/></g><path d="M200 82v-10m0 0l-4-4m4 4l4-4" stroke="var(--sk)" stroke-width="1.8" fill="none"/></svg></div>
+<div class="sec"><div class="ch"><b>No meat on weekdays</b><span>daily · day 9/20</span><div class="dots"><i class="d f"></i><i class="d f"></i><i class="d t"></i><i class="d"></i><i class="d"></i></div></div><div class="ch"><b>Bike to padel</b><span>per-trip · 3/8</span><div class="dots"><i class="d f"></i><i class="d f"></i><i class="d f"></i><i class="d"></i></div></div></div>
+<div class="btn">+ Add a challenge</div></div></div>
+
+<div class="opt"><h2>B. The forest is the screen</h2><p>Forest fills most of the screen with the number over it. Challenges sit in a short tray at the bottom you tick from.</p>
+<div class="ph" style="padding:0;gap:0"><div class="forest" style="flex:1;border-radius:22px 22px 0 0;background:linear-gradient(#0F1A2B 62%,var(--soil) 62%)"><div style="position:absolute;top:18px;left:18px"><div class="lbl">CO₂ SAVED</div><div class="big">42<small> kg</small></div><div class="cmp">like a return flight to Madrid</div></div><svg viewBox="0 0 300 380" style="height:100%"><g fill="var(--sv)"><circle cx="70" cy="215" r="20"/><rect x="67" y="230" width="6" height="18" fill="#6b5a45"/><circle cx="190" cy="228" r="10"/><rect x="189" y="236" width="3" height="12" fill="#6b5a45"/></g><path d="M240 248v-14m0 0l-5-5m5 5l5-5" stroke="var(--sk)" stroke-width="1.8" fill="none"/></svg></div>
+<div class="sec" style="border-radius:0 0 22px 22px"><div class="ch"><b>No meat on weekdays</b><div class="dots"><i class="d f"></i><i class="d f"></i><i class="d t"></i><i class="d"></i><i class="d"></i></div></div><div class="ch"><b>Bike to padel</b><div class="dots"><i class="d f"></i><i class="d f"></i><i class="d f"></i><i class="d"></i></div></div></div></div></div>
+
+<div class="opt"><h2>C. Two tabs: Today and Forest</h2><p>"Today" is a checklist of ticks. Ticking shows a short grow moment; the forest has its own tab.</p>
+<div class="ph"><div class="lbl">TODAY · THU</div>
+<div class="sec"><div class="ch"><b>No meat on weekdays</b><span>+1.8 kg</span><div class="dots"><i class="d t"></i></div></div><div class="ch"><b>Bike to padel</b><span>+0.9 kg</span><div class="dots"><i class="d"></i></div></div><div class="ch"><b>Weekly plant-based shop</b><span>due Sat</span></div></div>
+<div class="cmp" style="text-align:center">Tick to grow a sapling →</div><div class="btn">+ Add a challenge</div>
+<div class="tabs"><span class="on">● Today</span><span>Forest</span></div></div></div>
+
+</div></body></html>

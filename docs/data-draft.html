@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data draft review: Sustainability Challenges</title>
+<style>
+  :root {
+    --bg: #f7f5f0; --card: #ffffff; --ink: #1f2328; --muted: #5b6270;
+    --accent: #c2410c; --accent-soft: #fff1e8; --line: #e6e2d9;
+    --good: #15803d; --good-soft: #ecfdf3; --bad: #b42318; --bad-soft: #fef3f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { margin-bottom: 28px; }
+  header h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0; font-style: italic; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+  nav a { font-size: .9rem; text-decoration: none; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 28px; margin: 20px 0; }
+  h2 { margin: 0 0 14px; font-size: 1.35rem; }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 8px 0 8px 44px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 8px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .timeline { position: relative; margin: 8px 0 0; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line); }
+  .tl { position: relative; margin-bottom: 18px; }
+  .tl::before { content: ""; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .tl .when { font-weight: 700; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border-radius: 10px; padding: 14px 16px; }
+  .box h3 { margin: 0 0 6px; font-size: 1rem; }
+  .pro { background: var(--good-soft); border-left: 4px solid var(--good); }
+  .con { background: var(--bad-soft); border-left: 4px solid var(--bad); }
+  .bottom { margin-top: 14px; background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+  .questions ol { padding-left: 22px; margin: 0; }
+  .questions li { margin-bottom: 14px; font-weight: 600; }
+  .questions { border: 2px solid var(--accent); }
+  .answer { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit;
+    font-weight: 400; font-size: .95rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); resize: vertical; }
+  .answer:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .copy-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  #copy-btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  #copy-btn:hover { filter: brightness(1.08); }
+  #copy-status { color: var(--good); font-weight: 600; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 18px 16px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Data draft: what needs your call</h1>
+    <p>From data-draft.md (2026-12-01). Only the guesses (❓) and decisions are here; checked figures are in the file. All figures are kg CO2 per tick unless stated.</p>
+    <nav>
+      <a href="#how">How to read this</a>
+      <a href="#food-travel-home">Food, travel, home</a>
+      <a href="#shopping">Shopping</a>
+      <a href="#waste">Waste</a>
+      <a href="#money">Money</a>
+      <a href="#comparisons">Comparisons</a>
+      <a href="#questions">Questions for you</a>
+    </nav>
+  </header>
+
+  <section id="how">
+    <h2><span class="num">1</span>How to read this</h2>
+    <p>Each preset's saving per tick = a sourced factor × an amount. Most factors are checked. The rows below are where <strong>the amount is my guess</strong>, or there's no good source. For each, say: keep, change the number, or drop.</p>
+    <div class="bottom"><strong>Rule of thumb:</strong> the app shows these as "estimated" (or "rough estimate" for Money). They only need to be sensible, not exact. A tree = 22 kg.</div>
+  </section>
+
+  <section id="food-travel-home">
+    <h2><span class="num">2</span>Food, travel, home</h2>
+    <table>
+      <tr><th>Preset</th><th>Saving</th><th>My guess</th></tr>
+      <tr><td>One plant-based food shop a week</td><td>7.0 / week (42 over 6 wks)</td><td>A week's shop feeds ~7 meals, each saving ~1 kg vs a normal shop.</td></tr>
+      <tr><td>Car-free weekend</td><td>5.4 / weekend (22 over 4)</td><td>~30 km not driven per weekend.</td></tr>
+      <tr><td>1° kinder: heating down or aircon up</td><td>0.3 / day (17 over 8 wks)</td><td>~7% less heating or cooling per degree.</td></tr>
+    </table>
+  </section>
+
+  <section id="shopping">
+    <h2><span class="num">3</span>Shopping (all five are guesses)</h2>
+    <table>
+      <tr><th>Preset</th><th>Saving</th><th>My guess</th></tr>
+      <tr><td>No new clothes for 3 months</td><td>1.8 / week (21 total)</td><td>~1 T-shirt (7 kg) avoided a month.</td></tr>
+      <tr><td>Second-hand, not new</td><td>12 / item (4 items = 48)</td><td>Saves ~80% of a ~15 kg average item.</td></tr>
+      <tr><td>Repair, don't replace</td><td>10 / repair (3 = 30)</td><td>Depends hugely on the item (shoes vs laptop).</td></tr>
+      <tr><td>No fast-fashion month</td><td>3.5 / week (14 total)</td><td>Half a T-shirt a week. Overlaps "No new clothes".</td></tr>
+      <tr><td>Deliver to a pick-up point</td><td>0.2 / parcel (6 = 1)</td><td>One van stop saved. Tiny: won't grow a tree.</td></tr>
+    </table>
+  </section>
+
+  <section id="waste">
+    <h2><span class="num">4</span>Waste</h2>
+    <table>
+      <tr><th>Preset</th><th>Saving</th><th>My guess</th></tr>
+      <tr><td>Keep cup, no disposable cups</td><td>0.05 / day, shown as 0.1</td><td>Cup figure is checked (0.04–0.11); rounding up is the question.</td></tr>
+      <tr><td>Cook, don't order takeaway</td><td>0.5 / meal (8 = 4)</td><td>Packaging + a ~5 km scooter delivery. Ignores what you cook instead.</td></tr>
+    </table>
+  </section>
+
+  <section id="money">
+    <h2><span class="num">5</span>Money (all "rough estimate")</h2>
+    <table>
+      <tr><th>Preset</th><th>Saving</th><th>Basis</th></tr>
+      <tr><td>No-spend days</td><td>6 / day (84 total)</td><td>€20 not spent × 0.3 kg/€. Big for a guess.</td></tr>
+      <tr><td>Unsubscribe from shopping emails</td><td>1 / unsubscribe</td><td>Avoided impulse buys.</td></tr>
+      <tr><td>Move savings to a green bank</td><td>200 (once)</td><td>Bank lending footprint, very uncertain.</td></tr>
+      <tr><td>24-hour rule before buying</td><td>4.5 / time</td><td>€15 not spent × 0.3 kg/€.</td></tr>
+      <tr><td>Sell or give away unused things</td><td>5 / item</td><td>Someone else doesn't buy new.</td></tr>
+    </table>
+    <div class="grid" style="margin-top:14px">
+      <div class="box pro"><h3>Keep Money</h3>Spending less is a real lever, and it's a category people relate to.</div>
+      <div class="box con"><h3>Drop or shrink it</h3>No good sources. "No-spend days" and "green bank" are big numbers built on guesses.</div>
+    </div>
+  </section>
+
+  <section id="comparisons">
+    <h2><span class="num">6</span>Comparisons</h2>
+    <p>40 everyday equivalents, each worked out from a factor. Skim section 3 of data-draft.md for wording. Ones I'd question:</p>
+    <table>
+      <tr><th>Comparison</th><th>Issue</th></tr>
+      <tr><td>Sending 100 emails</td><td>Couldn't confirm the figure. Drop?</td></tr>
+      <tr><td>One phone charge / a year of phone charging / a tree for a month</td><td>Overlap. Keep all for rotation, or trim?</td></tr>
+      <tr><td>A football pitch of trees for a day; a hot-air balloon ride</td><td>Quirky, figures are rough.</td></tr>
+      <tr><td>Lid on when boiling; taking the stairs</td><td>Your ideas, too small as presets. Add as comparisons?</td></tr>
+    </table>
+  </section>
+
+  <section id="questions" class="questions">
+    <h2><span class="num">?</span>Questions for you</h2>
+    <ol>
+      <li><span class="q">Plant-based food shop: keep 7 kg a week (my pick), or change it?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Car-free weekend: is ~30 km a typical weekend's driving for you? If not, what is?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">1° kinder: keep 0.3 kg a day (my pick)?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Shopping: "No new clothes" and "No fast-fashion month" overlap. Merge them into one and add something else (my pick), or keep both?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Shopping: are the second-hand (12 kg/item) and repair (10 kg/repair) figures OK, or should they be lower to be safe?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Pick-up point saves only ~1 kg over the whole challenge. Keep it as a small, easy one (my pick), or drop it?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Keep cup: show 0.05 as "0.1" (rounding up), or show "under 0.1" (my pick, more honest)?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Cook, don't order takeaway: keep 0.5 kg a meal (my pick)?</span>
+        <textarea class="answer" rows="2" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Money: keep all 5 as "rough estimate", or drop "No-spend days" and "Green bank" (my pick, the biggest guesses) and swap in two others?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">Comparisons: drop the emails one? Add lid-on-pot and stairs as comparisons? Any wording you want changed?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer..."></textarea></li>
+    </ol>
+    <div class="copy-row">
+      <button id="copy-btn" type="button">Copy all my answers</button>
+      <span id="copy-status"></span>
+    </div>
+  </section>
+  <script>
+    // Save answers in this browser, under this document's name
+    const DOC_KEY = 'review-page:data-draft';
+    const boxes = document.querySelectorAll('.answer');
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(DOC_KEY)) || []; } catch (e) {}
+    boxes.forEach((box, i) => {
+      if (saved[i]) box.value = saved[i];
+      box.addEventListener('input', () => {
+        try { localStorage.setItem(DOC_KEY, JSON.stringify([...boxes].map(b => b.value))); } catch (e) {}
+      });
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const items = document.querySelectorAll('.questions li');
+      const parts = [...items].map((li, i) => {
+        const q = li.querySelector('.q').textContent.trim();
+        const a = li.querySelector('.answer').value.trim() || '(no answer)';
+        return `${i + 1}. ${q}\n${a}`;
+      });
+      const message = 'My answers:\n\n' + parts.join('\n\n');
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = message; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      status.textContent = 'Copied! Paste it back into your chat.';
+      setTimeout(() => status.textContent = '', 3000);
+    });
+  </script>
+</main>
+</body>
+</html>

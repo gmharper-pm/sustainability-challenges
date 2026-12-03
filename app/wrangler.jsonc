@@ -1,0 +1,11 @@
+// Cloudflare hosting: uploads the built app (dist/) as static files. No server code.
+// Deploy: npm run deploy (builds first). Needs `npx wrangler@4 login` once per computer.
+{
+  "$schema": "https://unpkg.com/wrangler@4.170.0/config-schema.json",
+  "name": "sustainability-challenges",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

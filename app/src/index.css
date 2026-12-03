@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  Design tokens from ../../DESIGN.md. One dark theme only ("never switch to a light screen").
+  shadcn's variable names are mapped onto DESIGN.md colours so its components match:
+  background, foreground = text, card = surface, border = divider, muted-foreground = muted, primary = saved.
+*/
+:root {
+  --background: #0F1A2B;
+  --foreground: #EEF2F5;
+  --card: #18253A;
+  --card-foreground: #EEF2F5;
+  --popover: #18253A;
+  --popover-foreground: #EEF2F5;
+  --primary: #5FD3A8;
+  --primary-foreground: #0F1A2B;
+  --secondary: #18253A;
+  --secondary-foreground: #EEF2F5;
+  --muted: #18253A;
+  --muted-foreground: #8C9AAE;
+  --accent: #18253A;
+  --accent-foreground: #EEF2F5;
+  --destructive: #E8A9A0;
+  --border: #34465F;
+  --input: #34465F;
+  --ring: #7FA8F0;
+  --radius: 10px;
+}
+
+@theme inline {
+  /* DESIGN.md names */
+  --color-surface: #18253A;
+  --color-divider: #34465F;
+  --color-saved: #5FD3A8;
+  --color-today: #E8A9A0;
+  --color-label: #E59AC4;
+  --color-sky: #7FA8F0;
+
+  /* shadcn names, pointing at the variables above */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --text-hero: 56px;
+  --text-title: 18px;
+  --text-body: 15px;
+  --text-tag: 12px; /* DESIGN.md "label" size; colour "label" is text-label */
+
+  --radius-card: 10px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Leaf burst when a challenge finishes (components/LeafBurst.jsx) */
+@keyframes leaf-burst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+.leaf-burst { animation: leaf-burst 1100ms ease-out both; opacity: 0; }

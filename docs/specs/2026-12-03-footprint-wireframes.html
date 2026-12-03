@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footprint wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1A2B;--sf:#18253A;--dv:#34465F;--tx:#EEF2F5;--mu:#8C9AAE;--sv:#5FD3A8;--td:#E8A9A0;--lb:#E59AC4;--sk:#7FA8F0;--grey:#56667c}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1220;color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;padding:20px 16px}
+h1{font-family:'Space Grotesk';font-size:20px;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 18px;font-size:14px;max-width:760px}
+.wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:375px;max-width:100%;height:740px;background:var(--bg);border:1px solid var(--dv);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scr{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;border-top:2px dotted var(--dv)}
+.tabs button{flex:1;height:54px;background:none;border:0;color:var(--mu);font-family:'Space Grotesk';font-size:12px;cursor:pointer}
+.tabs button.on{color:var(--sv)}
+.panel{width:330px;max-width:100%;font-size:13px;color:var(--mu)}
+.panel h2{font-family:'Space Grotesk';font-size:14px;color:var(--tx);margin:0 0 8px}
+.panel button{display:block;width:100%;text-align:left;margin:0 0 6px;background:var(--sf);border:1px solid var(--dv);color:var(--tx);border-radius:8px;padding:8px 10px;font:inherit;cursor:pointer}
+.panel .note{border-left:3px solid var(--lb);padding:6px 10px;margin:14px 0;background:#121e31}
+.lbl{font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lb);display:flex;align-items:center;gap:6px}
+.big{font-family:'Space Grotesk';font-weight:700;font-size:44px;color:var(--sv);line-height:1}
+.big small{font-size:18px}
+.t{font-family:'Space Grotesk';font-size:18px;font-weight:700;margin:0}
+.m{color:var(--mu);font-size:13px}
+.sec{background:var(--sf);border-radius:10px;padding:14px}
+.row{padding:10px 0;border-top:2px dotted var(--dv)}.row:first-child{border-top:0;padding-top:0}
+.btn{background:var(--sv);color:#0F1A2B;border:0;border-radius:10px;padding:12px 14px;font-family:'Space Grotesk';font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.btn.ghost{background:none;color:var(--tx);border:1.5px solid var(--dv)}
+.btn.sm{width:auto;padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--sk);font:inherit;font-size:13px;padding:0;cursor:pointer;text-align:left}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--dv);color:var(--tx);border-radius:10px;padding:14px;font:inherit;font-size:15px;cursor:pointer;margin-bottom:8px}
+.opt:hover{border-color:var(--sv)}
+.opt.ns{color:var(--mu);border-style:dashed}
+.prog{height:4px;background:var(--dv);border-radius:2px}.prog i{display:block;height:100%;background:var(--sv);border-radius:2px}
+.fact{border-top:2px dotted var(--dv);padding-top:12px;font-size:13px;color:var(--mu)}
+.fact small{display:block;margin-top:4px;font-size:11px;opacity:.8}
+.bar{margin:10px 0}
+.bar .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.track{height:12px;border-radius:6px;background:#0F1A2B;margin-top:5px;position:relative}
+.fill{height:100%;border-radius:6px;background:var(--sk)}
+.fill.hot{background:var(--td)}.fill.grey{background:var(--grey)}
+.spain{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx)}
+.tag{display:inline-block;font-family:'Space Grotesk';font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--td);color:#0F1A2B;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.tag.done{background:var(--dv);color:var(--tx)}
+.card{border:1.5px dashed var(--lb);border-radius:10px;padding:14px}
+.band{display:block;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--dv);color:var(--tx);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit}
+.band b{font-family:'Space Grotesk'}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.wf{position:absolute;top:8px;right:14px;font-size:10px;letter-spacing:.12em;color:var(--dv);font-family:'Space Grotesk'}
+.dots{display:flex;gap:6px;margin-top:6px}.dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dv)}.dots i.d{background:var(--sv);border-color:var(--sv)}
+.back{background:none;border:0;color:var(--mu);font:inherit;font-size:14px;cursor:pointer;padding:0;text-align:left}
+/* pizza slice: a gentle wobble every few seconds; still when reduce motion is on */
+.pizza{width:18px;height:18px;color:var(--lb);flex:none;transform-origin:50% 90%;animation:wobble 3.2s ease-in-out infinite}
+@keyframes wobble{0%,78%,100%{transform:rotate(0)}83%{transform:rotate(-12deg)}88%{transform:rotate(9deg)}93%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion: reduce){.pizza{animation:none}}
+</style></head><body>
+<h1>Carbon footprint: clickable wireframes</h1>
+<p class="sub">The look is the app's; layouts are rough. The sums are real (figures from the build plan's data check) and the words are the final copy (2026-12-03-copy.md). Click through as a user would, or jump with the buttons. Nothing is saved: a reload starts over.</p>
+<div class="wrap">
+  <div class="phone"><span class="wf">WIREFRAME</span><div class="scr" id="scr"></div><nav class="tabs" id="tabs"></nav></div>
+  <div class="panel">
+    <h2>Jump to</h2>
+    <button onclick="demo('new')">1. Brand-new user, no tick yet</button>
+    <button onclick="demo('ticked')">2. After first tick: Today card</button>
+    <button onclick="go('quiz')">3. Start the quiz</button>
+    <button onclick="demo('done')">4. Done (sample answers): Footprint tab</button>
+    <button onclick="demo('redo')">5. After a retake: was → now</button>
+    <button onclick="demo('start')">6. Start a challenge, after the quiz</button>
+    <button onclick="demo('detail')">7. Challenge details</button>
+    <div class="note">Still my recommendations, not yet agreed: "not sure" on Europe flights = 1–2; per-trip challenges (and, for now, Veggie for a week) count once, not a year; the commit step offers your biggest slice's 3 biggest savings.</div>
+  </div>
+</div>
+<script>
+// ---------- Data ----------
+const AREAS=['food','travel','home','shopping'];
+const NAME={food:'Food',travel:'Travel',home:'Home',shopping:'Shopping'};
+const LOW={food:'food',travel:'travel',home:'home',shopping:'shopping'};
+const NEXT={food:'food.',travel:'travel.',home:'your home.',shopping:'shopping.'};
+const SPAIN={food:1.4,travel:2.2,home:0.75,shopping:0.4},OTHER=1.6;
+const PIZZA='<svg class="pizza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5 Q12 1 21 5 L12 22 Z"/><path d="M4.4 7.6 Q12 4.3 19.6 7.6"/><circle cx="10" cy="10.5" r="1.2"/><circle cx="14.2" cy="12" r="1.2"/><circle cx="12" cy="16" r="1.1"/></svg>';
+const Q=[
+ {id:'meat',area:'food',q:'How often do you eat meat?',o:[['Most meals',1.8],['About once a day',1.4],['A few times a week',1.2],['Fish, but no meat',1.0],['Veggie',1.0],['Vegan',0.7]],d:1,fact:'Going vegan saves about 0.9 tonnes a year. That\'s nearly 3 return flights to London.',src:'Ivanova et al. 2020'},
+ {id:'dairy',area:'food',q:'Milk, cheese and yoghurt: how much?',o:[['Loads, every day',0.25],['Some',0],['Hardly any',-0.2]],d:1,skip:a=>a.meat===5,fact:'A little cheese a day (30 g) adds up to a quarter of a tonne a year. Sorry, manchego.',src:'Our World in Data'},
+ {id:'km',area:'travel',q:'In a normal week, how far do you go by car?',hint:'Driving, lifts and taxis all count.',o:[['None',0],['Under 50 km',0.2],['50–150 km (about a daily commute)',0.9],['150–300 km',2.1],['Over 300 km (you basically live in it)',3.7]],d:2,fact:'A 100 km drive puts out about 18 kg of CO₂. By train it\'s 5 times less.',src:'DESNZ 2025'},
+ {id:'car',area:'travel',q:'What does your car run on?',o:[['Petrol or diesel',1],['Hybrid',0.75],['Electric',0.17]],d:0,skip:a=>a.km===0,fact:'Spain\'s electricity is pretty clean, so an electric car here puts out about a sixth of a petrol one.',src:'DESNZ 2025, REE'},
+ {id:'short',area:'travel',q:'How many return flights a year within Europe?',hint:'Holidays and visits, not work trips. Think Madrid–London or Sevilla–Paris.',o:[['None',0],['1–2',0.45],['3–5',1.2],['6–10',2.4],['More than 10',3.6]],d:1,fact:'One return flight to London is about 0.35 tonnes. Same as driving 1,900 km.',src:'DESNZ 2025'},
+ {id:'long',area:'travel',q:'And flights further afield?',hint:'Return trips outside Europe, like New York or Cancún.',o:[['None',0],['1',1.85],['2',3.7],['3 or more',5.5]],d:0,fact:'One return trip to New York is about 1.85 tonnes. That\'s more than a whole year of the average Spaniard\'s food.',src:'DESNZ 2025, Funcas'},
+ {id:'heat',area:'home',q:'How do you heat your home and water?',o:[['Gas boiler',1260],['Heat pump (aerotermia)',280],['Electric heaters',840],['Butane bottles or oil',1610],['Barely, I just put a jumper on',530]],d:0,fact:'A heat pump turns 1 unit of electricity into about 3 units of heat. Basically magic.',src:'IDAE'},
+ {id:'size',area:'home',q:'How big is your home?',o:[['Small (under 60 m²)',0.7],['Medium (60–100 m²)',1],['Big (over 100 m²)',1.4]],d:1,fact:'Bigger homes take more heating. Obvious, but it adds up: a big home uses about 40% more.',src:'IDAE SPAHOUSEC II'},
+ {id:'people',area:'home',q:'How many people live there, you included?',o:[['Just me',1],['2',2],['3',3],['4 or more',4]],d:1,fact:'Good news for flatmates: you split the heating carbon too.',src:'Funcas 2026'},
+ {id:'clothes',area:'shopping',q:'How often do you buy new clothes or shoes?',o:[['Hardly ever, or second-hand',0.1],['A few times a season',0.15],['About once a month',0.25],['A few times a month',0.5]],d:2,fact:'A new pair of jeans is about 33 kg of CO₂. Vintage looks better anyway.',src:'data draft'},
+ {id:'elec',area:'shopping',q:'Bought any new tech in the last year?',o:[['Nope',0],['A phone or small gadget',0.07],['A laptop or tablet',0.16],['A few things',0.4]],d:1,fact:'Most of a phone\'s carbon comes from making it, not charging it. Keeping yours an extra year really helps.',src:'Apple'},
+];
+const BANDS=[['Eco-Angel','under 4 t','Halo fully polished.',0,4],['Carbon Cub','4–6 t','Already below Spain\'s average.',4,6],['Carbon Novice','6–9 t','About average, with lots of easy wins.',6,9],['Most Improved Environmentalist (in waiting)','9 t and up','The most room to save, and the best before-and-after.',9,99]];
+// yearly saving in kg (daily ×365/260, weekly ×52, one-offs = the whole challenge once)
+const ONE_OFF=['cook','bike','skip-flight','airport','train-flight','weekend-train','second-hand','repair','refurb','24h','sell','veggie-week'];
+const CH=[
+ ['no-cow-milk','food',"No cow's milk in my coffee",73],['no-meat-weekdays','food','No meat on weekdays for a month',390],['no-beef','food','No beef for 2 months',730],['md-shop','food','Meat- and dairy-free weekly shop',364],['veggie-week','food','Veggie for a week',21],['food-waste','food','Zero food waste week',130],['cook','food',"Cook, don't order takeaway",4],
+ ['bike','travel','Bike to your hobby, not car or taxi',14],['skip-flight','travel','Skip one flight this quarter',150],['airport','travel','Public transport to the airport',18],['train-flight','travel','Train instead of a short-haul flight',115],['weekend-train','travel','Weekend away by train, not car',58],
+ ['showers','home','4-minute showers',292],['cold','home','Cold showers',219],['degree','home','1° kinder: heating down or aircon up',110],['off','home','Everything off at night',37],['eco-wash','home','Eco wash: 30° and dishwasher on eco',10],
+ ['no-clothes','shopping','No new clothes for 3 months',94],['second-hand','shopping','Buy second-hand',14],['repair','shopping',"Repair, don't replace",72],['refurb','shopping','Refurbished, not new (phone)',77],['24h','shopping','24-hour rule before buying',27],['sell','shopping','Sell or give away unused things',25],['bottle','shopping','Reusable bottle, no plastic',29],
+].map(([id,area,name,kg])=>({id,area,name,kg,trip:ONE_OFF.includes(id)}));
+
+// ---------- Calculator ----------
+function areas(a){
+  const v=id=>{const q=Q.find(x=>x.id===id);return q.o[a[id]??q.d][1]};
+  const food=v('meat')+(a.meat===5?0:v('dairy'));
+  const travel=v('km')*(a.km===0?1:v('car'))+v('short')+v('long');
+  const home=(v('heat')*v('size')+320)/v('people')/1000;
+  const shopping=v('clothes')+v('elec');
+  return {food,travel,home,shopping};
+}
+const r1=x=>Math.round(x*10)/10;
+const total=ar=>AREAS.reduce((s,k)=>s+ar[k],0)+OTHER;
+function hotspots(ar){const s=[...AREAS].sort((x,y)=>ar[y]-ar[x]);return ar[s[1]]>=0.8*ar[s[0]]?[s[0],s[1]]:[s[0]]}
+const band=t=>BANDS.findIndex(b=>t>=b[3]&&t<b[4]);
+const andList=ks=>ks.map(k=>LOW[k]).join(' and ');
+function alreadyDo(c,a){
+  const veg=a.meat===4||a.meat===5,vegan=a.meat===5,noCar=a.km===0,noFly=a.short===0&&a.long===0;
+  if(veg&&['no-meat-weekdays','no-beef','veggie-week'].includes(c.id))return true;
+  if(vegan&&['md-shop','no-cow-milk'].includes(c.id))return true;
+  if(noCar&&c.id==='weekend-train')return true;
+  if(noFly&&['skip-flight','train-flight','airport'].includes(c.id))return true;
+  return false;
+}
+const lens=c=>Math.min(100,Math.round(c.kg/1000/S.start.ar[c.area]*100));
+const lensLine=c=>c.trip?`Just this once: cuts ${lens(c)}% off your ${LOW[c.area]} footprint this year`:`Do it all year: your ${LOW[c.area]} footprint drops ${lens(c)}%`;
+const tonnes=kg=>kg<50?`${kg} kg`:`${r1(kg/1000)} tonnes`;
+
+// ---------- State ----------
+let S;
+function reset(){S={screen:'today',ticked:false,cardHidden:false,running:[],seq:0,start:null,now:null,qi:0,ans:{},guess:null,redo:false,detail:null,picks:null}}
+reset();
+const latest=()=>S.now||S.start;
+function heading(){
+  const L=latest(),out={};
+  AREAS.forEach(k=>{
+    const cut=S.running.filter(r=>r.at>L.at&&CH.find(c=>c.id===r.id).area===k).reduce((s,r)=>s+CH.find(c=>c.id===r.id).kg/1000,0);
+    out[k]=Math.max(0,L.ar[k]-cut);
+  });
+  return out;
+}
+function startCh(id){if(S.running.length<3&&!S.running.find(r=>r.id===id)){S.running.push({id,at:++S.seq});S.ticked=true}render()}
+
+// ---------- Screens ----------
+const $=document.getElementById('scr');
+function go(s){if(s==='quiz'){S.qi=0;S.ans={};S.guess=null}S.screen=s;render()}
+function render(){
+  const tabs=[['today','Today'],['forest','Forest'],['footprint','Footprint']];
+  const showTabs=['today','forest','footprint'].includes(S.screen);
+  document.getElementById('tabs').innerHTML=showTabs?tabs.map(([id,l])=>`<button class="${S.screen===id?'on':''}" onclick="go('${id}')">${l}</button>`).join(''):'';
+  $.innerHTML=(SCREENS[S.screen]||(()=>''))();$.scrollTop=0;
+}
+const SCREENS={
+today(){
+  const rows=S.running.map(r=>{const c=CH.find(x=>x.id===r.id);return `<div class="row"><div class="ch"><div><b>${c.name}</b><div class="dots"><i class="d"></i><i></i><i></i><i></i><i></i></div></div><button class="btn sm ghost" onclick="S.ticked=true;render()">Tick</button></div></div>`}).join('');
+  const card=S.ticked&&!S.start&&!S.cardHidden?`<div class="card"><p class="t" style="font-size:16px">Where could you improve most?</p><p class="m">11 quick taps, about 2 minutes. No eco-shaming, promise.</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="go('quiz')">Take the quiz</button><button class="btn sm ghost" onclick="S.cardHidden=true;render()">Maybe later</button></div></div>`:'';
+  const hidden=S.cardHidden&&!S.start?`<p class="m">(Wireframe note: card hidden, back in 7 days.)</p>`:'';
+  const fin=S.ticked?`<div class="sec"><span class="lbl">Finished</span><div class="row" style="margin-top:8px"><b>No beef for 2 months</b><div class="m">Saved 112 kg</div><button class="link" onclick="${S.start?"S.detail='no-beef';go('detail')":"go('quiz')"}">See how much of your food footprint this cut →</button></div></div>`:'';
+  return `<span class="lbl">Saved so far</span><div class="big">${S.ticked?'14.2':'0'} <small>kg CO₂</small></div>
+  <div class="sec">${rows||'<p class="m" style="margin:0">No challenges running.</p>'}</div>
+  ${!S.ticked?`<button class="btn" onclick="S.ticked=true;S.running.length||S.running.push({id:'no-meat-weekdays',at:0});render()">Tick a first day (demo)</button>`:''}
+  ${card}${hidden}${fin}<button class="btn ghost" onclick="go('start')">Start a challenge</button>`;
+},
+forest(){
+  return `<span class="lbl">Forest</span><p class="m">(Unchanged forest view.) Your challenges:</p><div class="sec">${(S.running.length?S.running:[{id:'no-meat-weekdays'}]).map(r=>{const c=CH.find(x=>x.id===r.id);return `<div class="row"><button class="link" onclick="S.detail='${c.id}';go('detail')">${c.name} →</button></div>`}).join('')}</div>`;
+},
+detail(){
+  const c=CH.find(x=>x.id===S.detail);
+  const l=S.start?`<div class="sec"><span class="lbl">Your ${LOW[c.area]} footprint</span><p class="t" style="margin-top:6px">${c.trip?`Just this once cuts ${lens(c)}% off your ${LOW[c.area]} footprint this year.`:`Do this all year and your ${LOW[c.area]} footprint drops ${lens(c)}%.`}</p><p class="m">That's ${c.kg} kg of your ${r1(S.start.ar[c.area])} tonnes.</p></div>`:`<p class="m">(Without the quiz: kg saved only, as today.)</p>`;
+  return `<button class="back" onclick="go('forest')">← Forest</button><p class="t">${c.name}</p><span class="lbl">Saved so far</span><div class="big" style="font-size:36px">5.4 <small>kg</small></div>${l}`;
+},
+quiz(){
+  const vis=Q.filter(q=>!q.skip||!q.skip(S.ans));
+  const q=vis[S.qi],n=vis.length,half=Math.ceil(n/2);
+  const progress=S.qi===half?`Halfway there. Next up: ${NEXT[q.area]}`:`${S.qi+1} of ${n}`;
+  return `<button class="back" onclick="quizBack()">← ${S.qi===0?'Quit quiz':'Back'}</button>
+  <div><div class="m" style="margin-bottom:6px">${progress}</div><div class="prog"><i style="width:${(S.qi)/n*100}%"></i></div></div>
+  <span class="lbl">${NAME[q.area]}</span><p class="t">${q.q}</p>${q.hint?`<p class="m" style="margin:-8px 0 0">${q.hint}</p>`:''}
+  <div>${q.o.map((o,i)=>`<button class="opt" onclick="answer(${i})">${o[0]}</button>`).join('')}<button class="opt ns" onclick="answer(null)">Not sure (we'll use the Spanish average)</button></div>
+  <div class="fact">${q.fact}<small>Source: ${q.src}</small></div>`;
+},
+guess(){
+  return `<span class="lbl">Last one, promise</span><p class="t">Go on, take a guess</p><p class="m">The average person in Spain is at 6.3 tonnes a year.</p>${BANDS.map((b,i)=>`<button class="band" onclick="S.guess=${i};go('reveal')"><b>${b[0]}</b><div class="m">${b[1]}</div></button>`).join('')}`;
+},
+reveal(){
+  const t=total(S.pending.ar),b=band(t),g=S.guess;
+  const line=g===b?`${BANDS[b][0]}. Spot on, you know yourself.`:`You guessed ${BANDS[g][0]}. You're actually ${b===0?'an':'a'} ${BANDS[b][0]}. ${g>b?'Better than you thought!':'Close!'}`;
+  return `<span class="lbl">Your footprint</span><div class="big">${r1(t)} <small>tonnes a year</small></div>
+  <p class="t" style="font-size:16px">${line}</p>
+  <p class="m" style="margin:0">${BANDS[b][2]} A rough estimate, give or take 30%.</p>
+  <div class="sec">${bars(S.pending.ar,hotspots(S.pending.ar))}</div>
+  <button class="btn" onclick="finishQuiz()">Show me where to save</button>`;
+},
+commit(){
+  const hs=hotspots(latest().ar);
+  // picked once when the step opens, so starting one doesn't swap the list under your finger
+  if(!S.picks)S.picks=CH.filter(c=>hs.includes(c.area)&&!alreadyDo(c,latest().a)&&!S.running.find(r=>r.id===c.id)).sort((x,y)=>y.kg-x.kg).slice(0,3).map(c=>c.id);
+  const pick=S.picks.map(id=>CH.find(c=>c.id===id));
+  const full=S.running.length>=3;
+  const started=pick.filter(c=>S.running.find(r=>r.id===c.id)).length;
+  return `<span class="lbl">Your biggest slice: ${andList(hs)} ${PIZZA}</span><p class="t">3 ways to shrink it</p>
+  <div class="sec">${pick.map(c=>{const on=S.running.find(r=>r.id===c.id);return `<div class="row"><div class="ch"><div><b>${c.name}</b><div class="m">${c.trip?`Saves ${tonnes(c.kg)} this year`:`Do it all year: saves ${tonnes(c.kg)}`}</div></div>${on?'<span class="tag" style="background:var(--sv)">Started ✓</span>':`<button class="btn sm" ${full?'disabled':''} onclick="startCh('${c.id}')">Start</button>`}</div></div>`}).join('')}</div>
+  ${started?`<p class="m">${started===1?"Nice one. It's waiting for you on Today.":"Nice one. They're waiting for you on Today."}</p>`:''}
+  ${full?"<p class=\"m\">You've got 3 on the go. Finish one to start another.</p>":''}
+  <button class="btn ghost" onclick="go('footprint')">${S.running.some(r=>S.picks.includes(r.id))?'See my footprint':'Skip for now'}</button>`;
+},
+footprint(){
+  if(!S.start)return `<span class="lbl">Footprint</span><p class="t">Where could you improve most?</p><p class="m">11 quick taps about food, travel, home and shopping. About 2 minutes, and totally optional.</p><button class="btn" onclick="go('quiz')">Take the quiz</button>`;
+  const L=latest(),hs=hotspots(L.ar),h=heading(),tot=total(L.ar),htot=total(h),cut=r1(tot-htot);
+  const early=S.running.some(r=>r.at<=L.at);
+  return `<span class="lbl">Your footprint${S.now?' now':''}</span><div class="big">${r1(tot)} <small>tonnes a year</small></div>
+  <p class="m" style="margin:0">${BANDS[band(tot)][0]} · Spain's average is 6.3 t · give or take 30%</p>
+  <div class="sec">${hs.length>1?`<p class="m" style="margin:0 0 4px">${NAME[hs[0]]} and ${LOW[hs[1]]} are neck and neck.</p>`:''}${bars(L.ar,hs,S.now?S.start.ar:null)}</div>
+  <button class="btn" onclick="go('start')">See ${andList(hs)} challenges</button>
+  <div class="sec"><span class="lbl">If you keep it up</span>
+   <p style="margin:8px 0 0">You're at ${r1(tot)} t. Keep your challenges going all year and you'd cut ${cut} t, down to <b>${r1(r1(tot)-cut)} t</b>.</p>
+   <p class="m">A what-if, not a promise.${early?' Challenges you started before your last quiz are already in your answers.':''}</p></div>
+  <p class="m">Where the numbers come from: Funcas (Spain, 2021), the UK government's carbon factors (2025), Our World in Data and IDAE.</p>
+  <button class="link" onclick="S.redo=true;go('quiz')">Changed your habits? Retake the quiz</button>`;
+},
+start(){
+  const L=latest();
+  const hs=L?hotspots(L.ar):[];
+  const order=L?[...hs,...AREAS.filter(k=>!hs.includes(k))]:AREAS;
+  return `<button class="back" onclick="go('today')">← Today</button><p class="t">Start a challenge</p>
+  ${!L?`<div class="card" style="padding:10px"><button class="link" onclick="go('quiz')">Take the 2-minute quiz to see which challenges save you most →</button></div>`:''}
+  ${order.map(k=>`<span class="lbl">${NAME[k]}${hs.includes(k)?` · your biggest slice ${PIZZA}`:''}</span><div class="sec">${CH.filter(c=>c.area===k).slice(0,5).map(c=>{const ad=L&&alreadyDo(c,L.a),run=S.running.find(r=>r.id===c.id);return `<div class="row"><div class="ch"><div><b style="${ad?'color:var(--mu)':''}">${c.name}</b>${ad?'<span class="tag done">Already doing this. Nice.</span>':''}${L&&!ad?`<div class="m">${lensLine(c)}</div>`:''}</div>${ad?'':`<button class="btn sm ${run?'ghost':''}" ${run||S.running.length>=3?'disabled':''} onclick="startCh('${c.id}')">${run?'Running':'Start'}</button>`}</div></div>`}).join('')}</div>`).join('')}`;
+},
+};
+function bars(ar,hs,from){
+  const max=Math.max(...AREAS.map(k=>Math.max(ar[k],SPAIN[k],from?from[k]:0)),OTHER);
+  const sorted=[...AREAS].sort((x,y)=>ar[y]-ar[x]);
+  return sorted.map(k=>`<div class="bar"><div class="top"><span>${NAME[k]}${hs.includes(k)?'<span class="tag">Biggest slice</span>':''}</span><span>${from?`<span class="m">Was ${r1(from[k])} t →</span> now `:''}${r1(ar[k])} t</span></div><div class="track"><div class="fill ${hs.includes(k)?'hot':''}" style="width:${ar[k]/max*100}%"></div><div class="spain" style="left:${SPAIN[k]/max*100}%"></div></div><div class="m" style="font-size:11px;margin-top:3px">Spain's average: ${SPAIN[k]} t</div></div>`).join('')+
+  `<div class="bar"><div class="top"><span class="m">Everything else: eating out, hobbies, services. The same for everyone here.</span><span class="m">${OTHER} t</span></div><div class="track"><div class="fill grey" style="width:${OTHER/max*100}%"></div></div></div>`;
+}
+function answer(i){
+  const vis=Q.filter(q=>!q.skip||!q.skip(S.ans));const q=vis[S.qi];
+  S.ans[q.id]=i===null?q.d:i;
+  const vis2=Q.filter(q=>!q.skip||!q.skip(S.ans));
+  if(S.qi+1<vis2.length){S.qi++;render();return}
+  S.pending={a:{...S.ans},ar:areas(S.ans)};
+  if(S.redo){S.now={...S.pending,at:++S.seq};S.redo=false;go('footprint')}else go('guess');
+}
+function quizBack(){if(S.qi===0){S.redo=false;go(S.start?'footprint':'today')}else{S.qi--;render()}}
+function finishQuiz(){S.start={...S.pending,at:++S.seq};S.picks=null;go('commit')}
+const SAMPLE={meat:1,dairy:1,km:1,car:0,short:2,long:0,heat:0,size:1,people:1,clothes:2,elec:1};
+function demo(k){
+  reset();
+  if(k==='new'){go('today');return}
+  S.ticked=true;S.running=[{id:'no-meat-weekdays',at:0}];
+  if(k==='ticked'){go('today');return}
+  S.start={a:SAMPLE,ar:areas(SAMPLE),at:++S.seq};
+  S.running.push({id:'skip-flight',at:++S.seq});
+  if(k==='redo'){const b={...SAMPLE,meat:2,short:1};S.now={a:b,ar:areas(b),at:++S.seq};S.running.push({id:'no-cow-milk',at:++S.seq})}
+  if(k==='detail'){S.detail='no-meat-weekdays';go('detail');return}
+  go(k==='start'?'start':'footprint');
+}
+render();
+</script></body></html>

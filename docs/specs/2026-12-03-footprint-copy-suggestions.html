@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footprint copy suggestions</title>
+<style>
+  :root {
+    --bg: #f7f5f0; --card: #ffffff; --ink: #1f2328; --muted: #5b6270;
+    --accent: #c2410c; --accent-soft: #fff1e8; --line: #e6e2d9;
+    --good: #15803d; --good-soft: #ecfdf3; --bad: #b42318; --bad-soft: #fef3f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { margin-bottom: 28px; }
+  header h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0; font-style: italic; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+  nav a { font-size: .9rem; text-decoration: none; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 28px; margin: 20px 0; }
+  h2 { margin: 0 0 14px; font-size: 1.35rem; }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 8px 0 8px 44px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 8px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .timeline { position: relative; margin: 8px 0 0; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line); }
+  .tl { position: relative; margin-bottom: 18px; }
+  .tl::before { content: ""; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .tl .when { font-weight: 700; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border-radius: 10px; padding: 14px 16px; }
+  .box h3 { margin: 0 0 6px; font-size: 1rem; }
+  .pro { background: var(--good-soft); border-left: 4px solid var(--good); }
+  .con { background: var(--bad-soft); border-left: 4px solid var(--bad); }
+  .bottom { margin-top: 14px; background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+  .questions ol { padding-left: 22px; margin: 0; }
+  .questions li { margin-bottom: 14px; font-weight: 600; }
+  .questions { border: 2px solid var(--accent); }
+  .answer { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit;
+    font-weight: 400; font-size: .95rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); resize: vertical; }
+  .answer:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .copy-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  #copy-btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  #copy-btn:hover { filter: brightness(1.08); }
+  #copy-status { color: var(--good); font-weight: 600; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 18px 16px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Footprint feature: new copy</h1>
+    <p>Every line rewritten to be informal, a bit funny, accessible and plain, in the style of ClimateHero and the NN/g UX writing guidance. Leave a box blank to accept the new line. Or write "keep old", or your own version. Then press Copy all my answers at the bottom.</p>
+    <nav>
+      <a href="#rules">Style rules</a>
+      <a href="#today">Today</a>
+      <a href="#start">Start a challenge</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#qs">Questions</a>
+      <a href="#guess">Guess and reveal</a>
+      <a href="#commit">Commit step</a>
+      <a href="#footprint">Footprint tab</a>
+      <a href="#detail">Challenge details</a>
+      <a href="#questions">Anything else</a>
+    </nav>
+  </header>
+
+  <section id="rules">
+    <h2><span class="num">1</span>What I took from the two sources</h2>
+    <table>
+      <tr><th>From</th><th>What it does</th></tr>
+      <tr><td>ClimateHero</td><td>"You" and "we", short sentences and fragments, friendly but polished. Humour is rare and gentle: mostly in the band names. No guilt anywhere: big footprints get "room to improve", small ones get praise. Shows the time up front ("5 min"). Celebrates what you already do. (I couldn't read its quiz questions: they only load once you start, so the question wording here is mine.)</td></tr>
+      <tr><td>NN/g</td><td>Casual, conversational, moderately enthusiastic copy tested best. Trust matters more than friendliness. Humour works in low-stakes moments, but it's "extremely risky" in labels, errors and anything repeated often. Headlines and buttons say what happens: 2–4 words, starting with a verb. Most important thing first. Jargon only if people use it in everyday speech.</td></tr>
+    </table>
+    <div class="grid" style="margin-top:14px">
+      <div class="box pro"><h3>Jokes go here</h3>Facts under questions, band names, the halfway line, the guess and reveal, the odd answer option. One-off moments you see once.</div>
+      <div class="box con"><h3>Never here</h3>Buttons, labels, numbers, the Today card (you see it often), anything about a big footprint. Never at the user's expense.</div>
+    </div>
+    <div class="bottom"><strong>Word choices I've applied throughout:</strong> "quiz", not "questionnaire". "Biggest slice", not "hotspot" (the spec and code keep "hotspot"). "Tonnes" in sentences, "t" only beside bars. "Give or take 30%", not "±30%". "Footprint" for your total and "carbon" for the stuff itself. "CO₂" only next to kg. Examples are Spain-wide (ADR 0007). No emoji (DESIGN.md).</div>
+  </section>
+
+  <section id="today" class="questions">
+    <h2><span class="num">2</span>Today tab</h2>
+    <ol>
+      <li><span class="q">Prompt card, title.<br> Now: "Where are your biggest savings?"<br> New: "Where could you save most?"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Prompt card, line.<br> Now: "2 minutes, 11 quick questions. Optional."<br> New: "11 quick taps, about 2 minutes. No maths, promise."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Prompt card, buttons.<br> Now: "Find out" / "Not now"<br> New: "Take the quiz" / "Maybe later"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Finished card, extra line.<br> Now: "See what this did to your food footprint →"<br> New: "See how much of your food footprint this cut →"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="start" class="questions">
+    <h2><span class="num">3</span>Start a challenge</h2>
+    <ol>
+      <li><span class="q">Top line, before the quiz.<br> Now: "Find your hotspots to see which challenges save you most →"<br> New: "Take the 2-minute quiz to see which challenges save you most →"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Area heading, after the quiz.<br> Now: "Food · your hotspot"<br> New: "Food · your biggest slice"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under each challenge.<br> Now: "Keep it up for a year: −21% of your food"<br> New: "Do it all year: your food footprint drops 21%"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Tag on challenges you already do.<br> Now: "You already do this"<br> New: "Already doing this. Nice."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="quiz" class="questions">
+    <h2><span class="num">4</span>Quiz: around the questions</h2>
+    <ol>
+      <li><span class="q">Back button on question 1.<br> Now: "← Leave"<br> New: "← Quit quiz" (later questions keep "← Back")</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Halfway line.<br> Now: "Halfway. Home's next."<br> New: "Halfway there. Next up: your home."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under every question.<br> Now: "I'm not sure"<br> New: "Not sure (we'll use the Spanish average)"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="qs" class="questions">
+    <h2><span class="num">5</span>The 11 questions and their facts</h2>
+    <ol>
+      <li><span class="q">Q1 Food.<br> Now: "How often do you eat meat?" Most meals · About once a day · A few times a week · Fish, no meat · Vegetarian · Vegan<br> New: "How often do you eat meat?" Most meals · About once a day · A few times a week · Fish, but no meat · Veggie · Vegan</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q1 fact.<br> Now: "A vegan diet saves about 0.9 t a year on average."<br> New: "Going vegan saves about 0.9 tonnes a year. That's nearly 3 return flights to London."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q2 Food.<br> Now: "How much milk, cheese and yoghurt?" Lots, every day · Some · Little or none<br> New: "Milk, cheese and yoghurt: how much?" Loads, every day · Some · Hardly any</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q2 fact.<br> Now: "30 g of cheese a day is about 0.26 t a year."<br> New: "A little cheese a day (30 g) adds up to a quarter of a tonne a year. Sorry, manchego."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q3 Travel.<br> Now: "How far do you go by car in a typical week, as driver or passenger?" None · Under 50 km · 50–150 km · 150–300 km · 300+ km<br> New: "In a normal week, how far do you go by car?" Hint: "Driving, lifts and taxis all count." None · Under 50 km · 50–150 km (about a daily commute) · 150–300 km · Over 300 km (you basically live in it)</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q3 fact.<br> Now: "A 100 km drive is about 18 kg."<br> New: "A 100 km drive puts out about 18 kg of CO₂. By train it's 5 times less."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q4 Travel.<br> Now: "What kind of car?" Petrol or diesel · Hybrid · Electric<br> New: "What does your car run on?" Petrol or diesel · Hybrid · Electric</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q4 fact.<br> Now: "In Spain an electric car emits about a sixth of a petrol one per km, thanks to a clean grid."<br> New: "Spain's electricity is pretty clean, so an electric car here puts out about a sixth of a petrol one."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q5 Travel.<br> Now: "Return flights within Spain or Europe in a year?" Hint: "Personal trips only, e.g. Madrid–London, Barcelona–Paris"<br> New: "How many return flights a year within Europe?" Hint: "Holidays and visits, not work trips. Think Madrid–London or Sevilla–Paris." None · 1–2 · 3–5 · 6–10 · More than 10</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q5 fact.<br> Now: "One return flight to London is about 0.35 t, as much as driving 1,900 km."<br> New: "One return flight to London is about 0.35 tonnes. Same as driving 1,900 km."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q6 Travel.<br> Now: "Return flights outside Europe in a year?" Hint: "Personal trips only, e.g. to New York"<br> New: "And flights further afield?" Hint: "Return trips outside Europe, like New York or Cancún." None · 1 · 2 · 3 or more</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q6 fact.<br> Now: "One return flight to New York is about 1.85 t, more than a year of the average Spaniard's food."<br> New: "One return trip to New York is about 1.85 tonnes. That's more than a whole year of the average Spaniard's food."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q7 Home.<br> Now: "How is your home heated, including hot water?" Gas boiler · Heat pump / aerotermia · Electric heaters · Butane or oil · I barely heat it<br> New: "How do you heat your home and water?" Gas boiler · Heat pump (aerotermia) · Electric heaters · Butane bottles or oil · Barely, I just put a jumper on</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q7 fact.<br> Now: "A heat pump uses about a third of the energy of a gas boiler."<br> New: "A heat pump turns 1 unit of electricity into about 3 units of heat. Basically magic."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q8 Home.<br> Now: "How big is your home?" Small (under 60 m²) · Medium (60–100 m²) · Large (over 100 m²)<br> New: same question. Small (under 60 m²) · Medium (60–100 m²) · Big (over 100 m²)</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q8 fact.<br> Now: "An average Spanish flat uses about 7,000 kWh a year for heat and hot water."<br> New: "Bigger homes take more heating. Obvious, but it adds up: a big home uses about 40% more." (cuts the kWh jargon)</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q9 Home.<br> Now: "How many people live there, including you?" 1 · 2 · 3 · 4 or more<br> New: "How many people live there, you included?" Just me · 2 · 3 · 4 or more</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q9 fact.<br> Now: "Sharing a home shares its heating: two people halve it."<br> New: "Good news for flatmates: you split the heating carbon too."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q10 Shopping.<br> Now: "How many new clothes and shoes do you buy?" Almost none, or second-hand · A few a season · About one a month · Several a month<br> New: "How often do you buy new clothes or shoes?" Hardly ever, or second-hand · A few times a season · About once a month · A few times a month</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q10 fact.<br> Now: "A new pair of jeans is about 33 kg."<br> New: "A new pair of jeans is about 33 kg of CO₂. Vintage looks better anyway."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q11 Shopping.<br> Now: "New electronics in the last year?" None · A phone or small gadget · A laptop or tablet · Several<br> New: "Bought any new tech in the last year?" Nope · A phone or small gadget · A laptop or tablet · A few things</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Q11 fact.<br> Now: "Making a new phone is about 65 kg, more than it uses in years of charging."<br> New: "Most of a phone's carbon comes from making it, not charging it. Keeping yours an extra year really helps."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="guess" class="questions">
+    <h2><span class="num">6</span>Guess and reveal</h2>
+    <ol>
+      <li><span class="q">Guess screen.<br> Now: label "Last bit", title "Guess your footprint", line "Spain's average is 6.3 t a person a year."<br> New: label "Last one, promise", title "Go on, take a guess", line "The average person in Spain is at 6.3 tonnes a year."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Bands: names stay, each gets a line (ClimateHero does this).<br> New: Eco-Angel, under 4 t: "Halo fully polished." · Carbon Cub, 4–6 t: "Already below Spain's average." · Carbon Novice, 6–9 t: "About average, with lots of easy wins." · Most Improved Environmentalist (in waiting), 9 t and up: "The most room to save, and the best before-and-after."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Reveal line.<br> Now: "You guessed Carbon Cub. You're a Carbon Novice." / "Spot on."<br> New: guessed too high: "You guessed Carbon Novice. You're actually a Carbon Cub. Better than you thought!" · too low: "You guessed Carbon Cub. You're actually a Carbon Novice. Close!" · right: "Carbon Novice. Spot on, you know yourself."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under the number, and the button.<br> Now: "A rough estimate (±30%). Spain's average is 6.3 t." / "Next"<br> New: "A rough estimate, give or take 30%." / "Show me where to save"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="commit" class="questions">
+    <h2><span class="num">7</span>Commit step (after the reveal)</h2>
+    <ol>
+      <li><span class="q">Heading.<br> Now: label "Your hotspot: Travel", title "Where you'd save most"<br> New: label "Your biggest slice: travel", title "3 ways to shrink it"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under each challenge.<br> Now: "Keep this up for a year: −0.4 t" / one-offs "This year: −0.2 t"<br> New: "Do it all year: saves 0.4 tonnes" / one-offs "Saves 0.2 tonnes this year"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">After Start.<br> Now: "Started ✓" / "Started. It's on Today now."<br> New: "Started ✓" / "Nice one. It's waiting for you on Today."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">When 3 are running.<br> Now: "3 running already: finish one first."<br> New: "You've got 3 on the go. Finish one to start another."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Bottom button.<br> Now: "Skip" / "Done"<br> New: "Skip for now" / "See my footprint"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="footprint" class="questions">
+    <h2><span class="num">8</span>Footprint tab</h2>
+    <ol>
+      <li><span class="q">Before the quiz.<br> Now: "Where are your biggest savings?" / "11 quick questions about food, travel, home and shopping. About 2 minutes. Optional: nothing else needs it." / "Start"<br> New: "Where could you save most?" / "11 quick taps about food, travel, home and shopping. About 2 minutes, and totally optional." / "Take the quiz"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under the big number.<br> Now: "Carbon Novice · Spain's average 6.3 t · a rough estimate (±30%)"<br> New: "Carbon Novice · Spain's average is 6.3 t · give or take 30%"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Bars.<br> Now: tag "Hotspot"; "Food and travel are both big."<br> New: tag "Biggest slice"; "Food and travel are neck and neck."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Bars.<br> Now: "Spain 1.4 t" / "Everything else (same for everyone)"<br> New: "Spain's average: 1.4 t" / "Everything else: eating out, hobbies, services. The same for everyone here."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">After a retake, each bar.<br> Now: "1.9 t when you started → 1.4 t"<br> New: "Was 1.9 t → now 1.4 t"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Button.<br> Now: "Challenges for your hotspot"<br> New: "See travel challenges" (names your biggest slice)</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Where you're heading.<br> Now: title "Where you're heading", line "Starting point 7.2 t · your challenges, kept up for a year: −0.9 t · would leave 6.3 t"<br> New: title "If you keep it up", line "You're at 7.2 t. Keep your challenges going all year and you'd cut 0.9 t, down to 6.3 t."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Under it.<br> Now: "If you keep it up. Challenges running before your last answers already count in them."<br> New: "A what-if, not a promise. Challenges you started before your last quiz are already in your answers."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Sources.<br> Now: "Sources: Spain 2021 (Funcas), DESNZ 2025, Our World in Data, IDAE."<br> New: "Where the numbers come from: Funcas (Spain, 2021), the UK government's carbon factors (2025), Our World in Data and IDAE."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">Retake link.<br> Now: "Redo the questionnaire"<br> New: "Changed your habits? Retake the quiz"</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="detail" class="questions">
+    <h2><span class="num">9</span>Challenge details (Forest tab) and finished cards</h2>
+    <ol>
+      <li><span class="q">Daily and weekly challenges.<br> Now: "Your food footprint" / "Keep this up for a year: −21%" / "of your food footprint (1.9 t when you started). 390 kg a year at this pace."<br> New: "Do this all year and your food footprint drops 21%." / "That's 390 kg of your 1.9 tonnes."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+      <li><span class="q">One-offs.<br> Now: "This year: −5%" / "A one-off, so not scaled to a year."<br> New: "Just this once cuts 5% off your travel footprint this year."</span>
+        <textarea class="answer" rows="2" placeholder="Blank = take the new line. Or 'keep old', or your version..."></textarea></li>
+    </ol>
+  </section>
+
+  <section id="questions" class="questions">
+    <h2><span class="num">?</span>Anything else</h2>
+    <ol>
+      <li><span class="q">The overall tone: too jokey, not jokey enough, or about right? Any joke that falls flat?</span>
+        <textarea class="answer" rows="4" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">"Biggest slice" instead of "hotspot", and "quiz" instead of "questionnaire": yes or no?</span>
+        <textarea class="answer" rows="4" placeholder="Your answer..."></textarea></li>
+      <li><span class="q">"Veggie for a week", kept up all year, shows −1.1 tonnes, which is really "go vegetarian". Show it as a one-off instead (about 21 kg)?</span>
+        <textarea class="answer" rows="4" placeholder="Your answer..."></textarea></li>
+    </ol>
+    <div class="copy-row">
+      <button id="copy-btn" type="button">Copy all my answers</button>
+      <span id="copy-status"></span>
+    </div>
+  </section>
+  <script>
+    // Save answers in this browser, under this document's name
+    const DOC_KEY = 'review-page:2026-12-03-footprint-copy-suggestions';
+    const boxes = document.querySelectorAll('.answer');
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(DOC_KEY)) || []; } catch (e) {}
+    boxes.forEach((box, i) => {
+      if (saved[i]) box.value = saved[i];
+      box.addEventListener('input', () => {
+        try { localStorage.setItem(DOC_KEY, JSON.stringify([...boxes].map(b => b.value))); } catch (e) {}
+      });
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const items = document.querySelectorAll('.questions li');
+      const parts = [...items].map((li, i) => {
+        const q = li.querySelector('.q').textContent.trim();
+        const a = li.querySelector('.answer').value.trim() || '(no answer)';
+        return `${i + 1}. ${q}\n${a}`;
+      });
+      const message = 'My answers:\n\n' + parts.join('\n\n');
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = message; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      status.textContent = 'Copied! Paste it back into your chat.';
+      setTimeout(() => status.textContent = '', 3000);
+    });
+  </script>
+</main>
+</body>
+</html>
